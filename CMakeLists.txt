@@ -19,3 +19,8 @@ add_executable(test_tokenizer tests/test_tokenizer.cpp)
 target_include_directories(test_tokenizer PRIVATE include)
 target_compile_options(test_tokenizer PRIVATE -Wall -Wextra)
 add_test(NAME tokenizer COMMAND test_tokenizer)
+
+add_executable(test_reader tests/test_reader.cpp src/reader.cpp)
+target_include_directories(test_reader PRIVATE include)
+target_compile_options(test_reader PRIVATE -Wall -Wextra)
+add_test(NAME reader COMMAND test_reader)
