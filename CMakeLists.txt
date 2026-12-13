@@ -14,3 +14,8 @@ add_executable(test_fd tests/test_fd.cpp)
 target_include_directories(test_fd PRIVATE include)
 target_compile_options(test_fd PRIVATE -Wall -Wextra)
 add_test(NAME fd COMMAND test_fd)
+
+add_executable(test_tokenizer tests/test_tokenizer.cpp)
+target_include_directories(test_tokenizer PRIVATE include)
+target_compile_options(test_tokenizer PRIVATE -Wall -Wextra)
+add_test(NAME tokenizer COMMAND test_tokenizer)
