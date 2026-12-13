@@ -1,0 +1,23 @@
+name: CI
+on: [push, pull_request]
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: release
+            type: Release
+            flags: ""
+          - name: asan-ubsan
+            type: Debug
+            flags: "-fsanitize=address,undefined -fno-sanitize-recover=all"
+    name: ${{ matrix.name }}
+    steps:
+      - uses: actions/checkout@v7
+      - run: cmake -S . -B build -DCMAKE_BUILD_TYPE=${{ matrix.type }} -DCMAKE_CXX_FLAGS="${{ matrix.flags }}"
+      - run: cmake --build build -j
+      - run: ctest --test-dir build --output-on-failure
+      - run: python3 bench/gen_data.py --size-mb 1
