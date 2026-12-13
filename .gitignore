@@ -1,0 +1,4 @@
+build/
+*.idx
+*.log
+bench/data/
