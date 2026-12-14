@@ -7,8 +7,8 @@
 #include "logforge/cli.hpp"
 #include "logforge/file_io.hpp"
 #include "logforge/index.hpp"
+#include "logforge/indexer.hpp"
 #include "logforge/query.hpp"
-#include "logforge/reader.hpp"
 
 namespace {
 
@@ -22,22 +22,15 @@ constexpr const char* kUsage =
 
 constexpr std::size_t kChunkSize = 1 << 20;  // 1 MiB
 
-logforge::Index build_index(const std::string& path) {
-    logforge::Index index;
-    logforge::read_chunks(path, kChunkSize, [&](std::string&& chunk) {
-        logforge::add_text(index, chunk);
-    });
-    return index;
-}
-
 void run(const logforge::Options& opt) {
     using logforge::Command;
     switch (opt.command) {
         case Command::Index: {
             // Refuse options we would otherwise silently ignore.
-            if (opt.threads != 1 || opt.io != logforge::IoMode::Read)
-                throw std::runtime_error("threads and mmap are not built yet");
-            const logforge::Index index = build_index(opt.input);
+            if (opt.io != logforge::IoMode::Read)
+                throw std::runtime_error("mmap is not built yet");
+            const logforge::Index index = logforge::build_index_parallel(
+                opt.input, opt.threads, kChunkSize);
             logforge::save_index(index, opt.output);
             std::cout << "saved " << index.size() << " unique words to "
                       << opt.output << '\n';

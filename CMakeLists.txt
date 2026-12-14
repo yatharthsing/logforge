@@ -58,3 +58,6 @@ target_compile_options(test_indexer PRIVATE -Wall -Wextra)
 target_link_libraries(test_indexer PRIVATE Threads::Threads)
 add_test(NAME indexer COMMAND test_indexer)
 set_tests_properties(indexer PROPERTIES TIMEOUT 30)
+
+target_sources(logforge PRIVATE src/indexer.cpp)
+target_link_libraries(logforge PRIVATE Threads::Threads)
