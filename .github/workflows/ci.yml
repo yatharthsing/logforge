@@ -14,10 +14,17 @@ jobs:
           - name: asan-ubsan
             type: Debug
             flags: "-fsanitize=address,undefined -fno-sanitize-recover=all"
+          - name: tsan
+            type: Debug
+            flags: "-fsanitize=thread"
     name: ${{ matrix.name }}
     steps:
       - uses: actions/checkout@v7
+      - name: Let ThreadSanitizer map its shadow memory
+        if: matrix.name == 'tsan'
+        run: sudo sysctl vm.mmap_rnd_bits=28
       - run: cmake -S . -B build -DCMAKE_BUILD_TYPE=${{ matrix.type }} -DCMAKE_CXX_FLAGS="${{ matrix.flags }}"
       - run: cmake --build build -j
       - run: ctest --test-dir build --output-on-failure
       - run: bench/check.sh
+
