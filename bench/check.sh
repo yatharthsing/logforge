@@ -18,7 +18,9 @@ with open(sys.argv[1], "wb") as out:
 PY
 
 for f in "$dir"/*.log; do
-    build/logforge topk "$f" 10000000 > "$dir/cpp.txt"
+    build/logforge index "$f" -o "$dir/out.idx" >/dev/null
+    build/logforge verify "$dir/out.idx" >/dev/null
+    build/logforge topk "$dir/out.idx" 10000000 > "$dir/cpp.txt"
     python3 bench/reference.py "$f" 10000000 > "$dir/py.txt"
     cmp "$dir/cpp.txt" "$dir/py.txt"
     echo "MATCH $(basename "$f"): $(wc -l < "$dir/py.txt") unique words"
