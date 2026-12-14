@@ -20,8 +20,13 @@ PY
 for f in "$dir"/*.log; do
     build/logforge index "$f" -o "$dir/out.idx" >/dev/null
     build/logforge verify "$dir/out.idx" >/dev/null
+    for t in 2 4 8; do
+        build/logforge index "$f" -o "$dir/t$t.idx" --threads "$t" >/dev/null
+        cmp "$dir/out.idx" "$dir/t$t.idx"
+    done
     build/logforge topk "$dir/out.idx" 10000000 > "$dir/cpp.txt"
     python3 bench/reference.py "$f" 10000000 > "$dir/py.txt"
     cmp "$dir/cpp.txt" "$dir/py.txt"
     echo "MATCH $(basename "$f"): $(wc -l < "$dir/py.txt") unique words"
 done
+
