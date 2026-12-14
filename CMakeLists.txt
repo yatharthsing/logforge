@@ -34,3 +34,8 @@ add_executable(test_crc32 tests/test_crc32.cpp)
 target_include_directories(test_crc32 PRIVATE include)
 target_compile_options(test_crc32 PRIVATE -Wall -Wextra)
 add_test(NAME crc32 COMMAND test_crc32)
+
+add_executable(test_storage tests/test_storage.cpp src/storage.cpp)
+target_include_directories(test_storage PRIVATE include)
+target_compile_options(test_storage PRIVATE -Wall -Wextra)
+add_test(NAME storage COMMAND test_storage)
