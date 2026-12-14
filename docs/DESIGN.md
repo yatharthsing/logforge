@@ -13,3 +13,14 @@
 - Hash map with string_view lookup. Rejected: a new string for every lookup.
 - Size-K min-heap with alphabetical ties. Rejected: sorting every word.
 - Checked against an independent Python count. Rejected: hand-made tests only.
+
+## Week 3: Persistence
+- Own little-endian binary format, sorted by word. Rejected: dumping structs.
+- CRC32 plus bounds checks on load. Rejected: trusting a matching checksum.
+- Temp file, fsync, rename, fsync dir. Rejected: overwriting in place.
+- Whole index loaded per query. Rejected for now: a searchable on-disk format.
+- diff keeps only the K largest changes in a heap. Rejected: sorting all changes.
+
+## Bug log
+- CMake "target already exists": an append was run twice. ctest still passed on
+  stale build files. Fix: removed the copy; chain build and commit with &&.

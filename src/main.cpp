@@ -59,8 +59,19 @@ void run(const logforge::Options& opt) {
             std::cout << "ok: " << index.size() << " unique words\n";
             break;
         }
-        case Command::Diff:
-            throw std::runtime_error("this command is not built yet");
+        case Command::Diff: {
+            const auto changes =
+                logforge::diff(logforge::load_index(opt.input),
+                               logforge::load_index(opt.second), opt.k);
+            for (const auto& [word, before, after] : changes) {
+                std::cout << word << ' ' << before << " -> " << after;
+                if (after > before)
+                    std::cout << " (+" << after - before << ")\n";
+                else
+                    std::cout << " (-" << before - after << ")\n";
+            }
+            break;
+        }
     }
 }
 
