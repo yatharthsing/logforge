@@ -5,7 +5,7 @@ set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 
-add_executable(logforge src/main.cpp src/cli.cpp)
+add_executable(logforge src/main.cpp src/cli.cpp src/reader.cpp src/query.cpp)
 target_include_directories(logforge PRIVATE include)
 target_compile_options(logforge PRIVATE -Wall -Wextra)
 
