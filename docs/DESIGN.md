@@ -21,6 +21,17 @@
 - Whole index loaded per query. Rejected for now: a searchable on-disk format.
 - diff keeps only the K largest changes in a heap. Rejected: sorting all changes.
 
+## Week 4: Threads
+- One reader, N workers, a queue of 2N chunks. Rejected: an unbounded queue.
+- Each worker owns a map, merged after join. Rejected for now: one shared locked map.
+- wait() with a predicate. Rejected: a bare wait, which breaks on spurious wakeups.
+- A failing worker stores its exception and closes the queue. Rejected: letting it
+  escape the thread, which terminates the program.
+- Thread counts 1, 2, 4, 8 must give byte-identical files. Rejected: comparing
+  only unique-word totals.
+
 ## Bug log
 - CMake "target already exists": an append was run twice. ctest still passed on
   stale build files. Fix: removed the copy; chain build and commit with &&.
+- TSan "unexpected memory mapping": address randomisation clashed with TSan's
+  memory layout. Fix: setarch -R locally; lower vm.mmap_rnd_bits in CI.
