@@ -24,3 +24,8 @@ add_executable(test_reader tests/test_reader.cpp src/reader.cpp)
 target_include_directories(test_reader PRIVATE include)
 target_compile_options(test_reader PRIVATE -Wall -Wextra)
 add_test(NAME reader COMMAND test_reader)
+
+add_executable(test_query tests/test_query.cpp src/query.cpp)
+target_include_directories(test_query PRIVATE include)
+target_compile_options(test_query PRIVATE -Wall -Wextra)
+add_test(NAME query COMMAND test_query)
