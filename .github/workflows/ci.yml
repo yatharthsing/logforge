@@ -20,4 +20,4 @@ jobs:
       - run: cmake -S . -B build -DCMAKE_BUILD_TYPE=${{ matrix.type }} -DCMAKE_CXX_FLAGS="${{ matrix.flags }}"
       - run: cmake --build build -j
       - run: ctest --test-dir build --output-on-failure
-      - run: python3 bench/gen_data.py --size-mb 1
+      - run: bench/check.sh
