@@ -29,3 +29,13 @@ add_executable(test_query tests/test_query.cpp src/query.cpp)
 target_include_directories(test_query PRIVATE include)
 target_compile_options(test_query PRIVATE -Wall -Wextra)
 add_test(NAME query COMMAND test_query)
+
+add_executable(test_crc32 tests/test_crc32.cpp)
+target_include_directories(test_crc32 PRIVATE include)
+target_compile_options(test_crc32 PRIVATE -Wall -Wextra)
+add_test(NAME crc32 COMMAND test_crc32)
+
+add_executable(test_crc32 tests/test_crc32.cpp)
+target_include_directories(test_crc32 PRIVATE include)
+target_compile_options(test_crc32 PRIVATE -Wall -Wextra)
+add_test(NAME crc32 COMMAND test_crc32)
