@@ -39,3 +39,8 @@ add_executable(test_storage tests/test_storage.cpp src/storage.cpp)
 target_include_directories(test_storage PRIVATE include)
 target_compile_options(test_storage PRIVATE -Wall -Wextra)
 add_test(NAME storage COMMAND test_storage)
+
+add_executable(test_file_io tests/test_file_io.cpp src/file_io.cpp src/storage.cpp)
+target_include_directories(test_file_io PRIVATE include)
+target_compile_options(test_file_io PRIVATE -Wall -Wextra)
+add_test(NAME file_io COMMAND test_file_io)
