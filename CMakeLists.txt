@@ -44,3 +44,10 @@ add_executable(test_file_io tests/test_file_io.cpp src/file_io.cpp src/storage.c
 target_include_directories(test_file_io PRIVATE include)
 target_compile_options(test_file_io PRIVATE -Wall -Wextra)
 add_test(NAME file_io COMMAND test_file_io)
+
+find_package(Threads REQUIRED)
+add_executable(test_queue tests/test_queue.cpp)
+target_include_directories(test_queue PRIVATE include)
+target_compile_options(test_queue PRIVATE -Wall -Wextra)
+target_link_libraries(test_queue PRIVATE Threads::Threads)
+add_test(NAME queue COMMAND test_queue)
