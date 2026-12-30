@@ -8,6 +8,7 @@
 #include "check.hpp"
 #include "logforge/index.hpp"
 #include "logforge/reader.hpp"
+#include "logforge/slicer.hpp"
 
 using logforge::Index;
 
@@ -16,6 +17,19 @@ static Index count_file(const std::string& path, std::size_t chunk_size) {
     logforge::read_chunks(path, chunk_size, [&](std::string&& chunk) {
         logforge::add_text(index, chunk);
     });
+    return index;
+}
+
+// Slices text in memory and checks that the slices join back to it.
+static Index count_slices(const std::string& text, std::size_t chunk_size) {
+    Index index;
+    std::string joined;
+    logforge::slice_chunks(text, chunk_size, [&](std::string_view slice) {
+        CHECK(!slice.empty());
+        joined += slice;
+        logforge::add_text(index, slice);
+    });
+    CHECK(joined == text);
     return index;
 }
 
@@ -36,8 +50,11 @@ int main() {
     CHECK(expected.at(long_word) == 1);
 
     // Tiny blocks force words to be split across read() calls.
-    for (const std::size_t size : {1, 2, 7, 4096})
+    for (const std::size_t size : {1, 2, 7, 4096}) {
         CHECK(count_file(path, size) == expected);
+        CHECK(count_slices(text, size) == expected);
+    }
+    CHECK(count_slices("", 7).empty());
 
     std::ofstream(path, std::ios::trunc).close();
     CHECK(count_file(path, 7).empty());
