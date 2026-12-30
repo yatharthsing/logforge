@@ -61,3 +61,8 @@ set_tests_properties(indexer PROPERTIES TIMEOUT 30)
 
 target_sources(logforge PRIVATE src/indexer.cpp)
 target_link_libraries(logforge PRIVATE Threads::Threads)
+
+add_executable(test_mapped_file tests/test_mapped_file.cpp)
+target_include_directories(test_mapped_file PRIVATE include)
+target_compile_options(test_mapped_file PRIVATE -Wall -Wextra)
+add_test(NAME mapped_file COMMAND test_mapped_file)
